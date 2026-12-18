@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="cides_logo_1.png">
+    <title>CIDES - Contact Us</title>
+
+    <!-- Google Fonts: Poppins primary/secondary, Montserrat for others -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-font: 'Poppins', sans-serif;
+            --secondary-font: 'Poppins', sans-serif;
+            --body-font: 'Montserrat', sans-serif;
+            --deep-blue: #006bb1;
+            --green: #2d9e44;
+            --green-hover: #236b43;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --overlay-blue: rgba(5, 25, 60, 0.45);
+            --border-light: #e0e0e0;
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+            --transition: 0.3s ease;
+            --header-height: 80px;
+            --topbar-height: 42px;
+            --total-header-height: 122px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--total-header-height);
+        }
+
+        /* ========== TOP BAR ========== */
+        .topbar {
+            background: #f1f5f9;
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            border-bottom: 1px solid #e2e8f0;
+            font-family: var(--body-font);
+            font-size: 0.85rem;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .topbar-search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .topbar-search-wrapper i {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .topbar-search-wrapper input {
+            border: none;
+            background: transparent;
+            font-family: var(--body-font);
+            font-size: 0.85rem;
+            color: #333;
+            outline: none;
+            width: 120px;
+            padding: 2px 0;
+        }
+
+        .topbar-search-wrapper input::placeholder {
+            color: #999;
+        }
+
+        .topbar-separator {
+            color: #ccc;
+            font-weight: 300;
+            margin: 0 2px;
+            user-select: none;
+        }
+
+        .topbar-lang {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #444;
+            font-weight: 500;
+            white-space: nowrap;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .topbar-lang:hover {
+            background: #e8ecf1;
+        }
+
+        .topbar-lang i {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+            color: #666;
+        }
+
+        .topbar-lang.active i {
+            transform: rotate(180deg);
+        }
+
+        .topbar-lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            min-width: 130px;
+            display: none;
+            flex-direction: column;
+            z-index: 1010;
+            overflow: hidden;
+        }
+
+        .topbar-lang-dropdown.show {
+            display: flex;
+        }
+
+        .topbar-lang-dropdown span {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            color: #333;
+            font-family: var(--body-font);
+        }
+
+        .topbar-lang-dropdown span:hover {
+            background: #f1f5f9;
+            color: #000;
+        }
+
+        .topbar-lang-dropdown span.active-lang {
+            font-weight: 700;
+            color: var(--deep-blue);
+            background: #f8fafc;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: var(--white);
+            height: var(--header-height);
+            position: fixed;
+            top: var(--topbar-height);
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo img{
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            height:90px;
+        }
+
+        .header-logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .header-nav li {
+            position: relative;
+        }
+
+        /* Nav links styling */
+        .header-nav a {
+            text-decoration: none;
+            color: #333;
+            font-family: var(--secondary-font);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: color var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            cursor: pointer;
+            background: transparent;
+            position: relative;
+        }
+
+        /* Short green bottom border effect (centered, 70% width) */
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .header-nav a:hover {
+            color: var(--green);
+            background: transparent;
+        }
+
+        .header-nav a:hover::after {
+            width: 70%;
+        }
+
+        /* Dropdown toggle arrow */
+        .header-nav a.dropdown-toggle i {
+            font-size: 0.65rem;
+            transition: transform 0.3s ease;
+            color: #777;
+        }
+
+        .header-nav a.dropdown-toggle.active i {
+            transform: rotate(180deg);
+            color: var(--deep-blue);
+        }
+
+        .header-nav .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 0px);
+            left: 0;
+            background: #fff;
+            border: 1px solid #e8ecf1;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 280px;
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            padding: 6px 0;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .header-nav .dropdown-menu.show {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .header-nav .dropdown-menu a {
+            padding: 11px 20px;
+            font-size: 0.85rem;
+            border-radius: 0;
+            font-weight: 500;
+            color: #444;
+            font-family: var(--body-font);
+            white-space: normal;
+        }
+
+        .header-nav .dropdown-menu a::after {
+            display: none;
+        }
+
+        .header-nav .dropdown-menu a:hover {
+            background: #f0f4f8;
+            color: var(--deep-blue);
+        }
+
+        /* Get Involved button */
+        .header-btn {
+            background: #006bb1 !important;
+            color: #fff !important;
+            padding: 11px 22px !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            font-family: var(--secondary-font) !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease !important;
+            white-space: nowrap;
+            margin-left: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header-btn::after {
+            display: none !important;
+        }
+
+        .header-btn:hover {
+            background: var(--green) !important;
+            color: #fff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 10px rgba(10, 30, 61, 0.35);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+            padding: 8px;
+            background: transparent;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: #333;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1050;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-menu-overlay.show {
+            display: block;
+            opacity: 1;
+        }
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            z-index: 1055;
+            transition: right 0.35s;
+            overflow-y: auto;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+        }
+        .mobile-menu-panel.show {
+            right: 0;
+        }
+        .mobile-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 16px 20px;
+            gap: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-search-lang {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+        }
+        .mobile-search-field {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 7px 14px;
+            gap: 8px;
+        }
+        .mobile-search-field i {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .mobile-search-field input {
+            border: none;
+            outline: none;
+            font-size: 0.85rem;
+            width: 100px;
+            font-family: var(--body-font);
+        }
+        .mobile-lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #444;
+            font-weight: 500;
+            padding: 6px 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            position: relative;
+        }
+        .mobile-lang-switch i {
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+        }
+        .mobile-lang-switch.active i {
+            transform: rotate(180deg);
+        }
+        .mobile-lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            min-width: 110px;
+            z-index: 10;
+            flex-direction: column;
+        }
+        .mobile-lang-dropdown.show {
+            display: flex;
+        }
+        .mobile-lang-dropdown span {
+            padding: 9px 14px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .mobile-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .mobile-nav-list {
+            list-style: none;
+            padding: 10px 0;
+        }
+        .mobile-nav-list li {
+            border-bottom: 1px solid #f3f3f3;
+        }
+        .mobile-nav-list a {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 24px;
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+            font-family: var(--secondary-font);
+        }
+        .mobile-submenu {
+            display: none;
+            background: #f9fafb;
+        }
+        .mobile-submenu.show {
+            display: block;
+        }
+        .mobile-submenu a {
+            padding: 11px 24px 11px 40px;
+            font-size: 0.85rem;
+            color: #555;
+            font-family: var(--body-font);
+        }
+        .mobile-btn-wrap {
+            padding: 16px 5%;
+        }
+        .mobile-btn {
+            display: block;
+            width: 90%;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--green);
+            color: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            text-decoration: none;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: calc(100vh - var(--total-header-height));
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .hero-bg-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .hero-bg-video, .hero-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-slideshow img {
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .hero-slideshow img.active {
+            opacity: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-blue);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .hero-content h1 {
+            color: #fff;
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+        .hero-content .hero-sub {
+            color: rgba(255,255,255,0.95);
+            font-family: var(--body-font);
+            font-size: 1rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--green);
+            color: #fff;
+            border: 2px solid var(--green);
+        }
+        .btn-primary:hover {
+            background: var(--green-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(46,139,87,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--deep-blue);
+            transform: translateY(-3px);
+        }
+
+        .hero-down-arrow {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .hero-down-arrow:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 42px;
+            height: 42px;
+            background: var(--deep-blue);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== CONTACT MAIN SECTION ========== */
+        .contact-section {
+            padding: 80px 0;
+            background: #f9fafb;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .contact-sidebar {
+            background: #072B61;
+            color: #fff;
+            padding: 40px 50px;
+            border-radius: 16px;
+            /* height: fit-content;   ← removed to allow stretching */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-sidebar h3 {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .contact-sidebar p {
+            font-family: var(--body-font);
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .contact-info-item i {
+            font-size: 1.2rem;
+            color: var(--green);
+            width: 24px;
+            text-align: center;
+            margin-top: 4px;
+        }
+        .contact-info-item span {
+            font-family: var(--body-font);
+            font-size: 0.95rem;
+        }
+        .follow-us {
+            margin-top: 30px;
+        }
+        .follow-us .follow-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .follow-us .follow-label i {
+            color: var(--green);
+            font-size: 1.1rem;
+        }
+        .social-circles {
+            display: flex;
+            gap: 12px;
+        }
+        .social-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #fff;
+            color: #072B61;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .social-circle:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .contact-form h3 {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #072B61;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: var(--body-font);
+            font-size: 0.9rem;
+            transition: border 0.3s;
+            outline: none;
+            background: #fdfdfd;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+        }
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+        .form-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 0.3px;
+        }
+        .form-btn:hover {
+            background: var(--green-hover);
+        }
+
+        /* Map & WhatsApp */
+        .map-section {
+            padding: 40px 0 60px;
+            background: #f9fafb;
+            position: relative;
+            z-index: 1;
+        }
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 16px;
+        }
+        .whatsapp-link {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #072B61;
+            color: #d0d8e4;
+            padding: 60px 0 30px;
+            font-family: var(--body-font);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+        }
+        .footer-col h4 {
+            font-family: var(--secondary-font);
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: #bcc7d6;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: #d0d8e4;
+            margin-right: 10px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer-social a:hover {
+            background: #fff;
+            color: var(--deep-blue);
+        }
+        .footer-btn {
+            display: inline-block;
+            background: var(--green);
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            text-decoration: none;
+            margin-top: 8px;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.82rem;
+            color: #99a7b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-nav, .header .header-btn {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero {
+                height: 70vh;
+                min-height: 450px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            :root {
+                --header-height: 70px;
+                --topbar-height: 38px;
+                --total-header-height: 108px;
+            }
+            .header-logo img{
+                height:70px;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.8rem;
+            }
+            .contact-sidebar,
+            .contact-form {
+                padding: 35px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Fufuzani..." aria-label="Search">
+            </div>
+            <span class="topbar-separator">|</span>
+            <div class="topbar-lang" id="topbarLang">
+                <span class="lang-label">Chichewa</span>
+                <i class="fa-solid fa-chevron-down"></i>
+                <div class="topbar-lang-dropdown" id="topbarLangDropdown">
+                    <span  data-lang="en"><a href="contact.html">English</a></span>
+                    <span class="active-lang" data-lang="ny"><a href="tiyankhuleni.html">Chichewa</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <a href="index.html" title="CIDES Home">
+                    <img src="cides_logo.png" alt="cides_logo">
+                </a>
+            </div>
+            <nav>
+                <ul class="header-nav" id="headerNav">
+                    <li><a href="chichewa.html">Pofikira</a></li>
+                    <li><a href="about.html">Ndife</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" id="programsToggle">
+                            Zochita Zathu <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu" id="programsDropdown">
+                            <a href="#">Kakulidwe ka Mwana Wang'ono</a>
+                            <a href="#">Zaumoyo ndi Ukhondo</a>
+                            <a href="#">Kasamalidwe Ka Chilengedwe</a>
+                            <a href="#">Utsogoleri Ndikulimbikitsa Midzi</a>
+                            <a href="#">Kulimbikitsa Achinyamata Ndi Amayi</a>
+                        </div>
+                    </li>
+                    <li><a href="news.html">Nkhani</a></li>
+                    <li><a href="tiyankhuleni.html" class="active-link">Tiyankhuleni</a></li>
+                    <li><a href="#" class="header-btn">Tengani Mbali</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu-panel" id="mobilePanel">
+        <div class="mobile-menu-top">
+            <div class="mobile-search-lang">
+                <div class="mobile-search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="mobile-lang-switch" id="mobileLangSwitch">
+                    <span class="lang-label">English</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <div class="mobile-lang-dropdown" id="mobileLangDropdown">
+                        <span class="active-lang" data-lang="en"><a href="index.html">English</a></span>
+                        <span data-lang="ny"><a href="chichewa.html">Chichewa</a></span>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Pofikira</a></li>
+            <li><a href="about.html">Ndife Ndani</a></li>
+            <li>
+                <a href="#" id="mobileProgramsToggle">Zochita Zathu <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="mobile-submenu" id="mobileProgramsSubmenu">
+                    <a href="#">Kakulidwe ka Mwana Wang'ono</a>
+                    <a href="#">Zaumoyo ndi Ukhondo</a>
+                    <a href="#">Kasamalidwe Ka Chilengedwe</a>
+                    <a href="#">Utsogoleri Ndikulimbikitsa Midzi</a>
+                    <a href="#">Kulimbikitsa Achinyamata Ndi Amayi</a>
+                </div>
+            </li>
+            <li><a href="news.html">Nkhani</a></li>
+            <li><a href="contact.html">Tiyankhuleni</a></li>
+        </ul>
+        <div class="mobile-btn-wrap">
+            <a href="#" class="mobile-btn">Tengani Mbali</a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-wrapper" id="heroBgWrapper">
+            <video class="hero-bg-video" id="heroVideo" autoplay muted playsinline preload="auto"
+                src="vulnerable.mp4">
+            </video>
+            <div class="hero-slideshow" id="heroSlideshow">
+                <img src="./hero/1.jpg" alt="Degraded land">
+                <img src="./hero/2.jpg" alt="Vulnerable children">
+                <img src="./hero/3.jpg" alt="Youth and women empowerment">
+                <img src="./hero/4.jpg" alt="Healthcare">
+                <img src="./hero/5.jpg" alt="Children learning">
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Tiyankhuleni Ife</h1>
+            <p class="hero-sub">The Center for Innovative Development for Solutions (CIDES) ndiyodzipelekabe kubweletsa kusintha mmadera kudzela mu njira zamakono, maubale komaso njira zokhanzikika muno m'Malawi.<br><strong>NJIRA ZOLUMIKIZANA NAFE</strong></p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Tilumikizane</a>
+                <a href="#" class="btn btn-outline">Tumizani Uthenga</a>
+            </div>
+        </div>
+        <a href="#contact-main" class="hero-down-arrow"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Back to top -->
+    <a href="#hero" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- ==================== CONTACT MAIN ==================== -->
+    <section class="contact-section" id="contact-main">
+        <div class="contact-grid">
+            <!-- Sidebar -->
+            <div class="contact-sidebar">
+                <h3>Tilumikizane</h3>
+                <p>Tinngakonde kumva kuchoka kwa inu</p>
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-map-marker-alt"></i>
+                    <span>P.O. Box 1234, Lilongwe</span>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+265 (0) 995985007</span>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>info@cidesmw.org</span>
+                </div>
+                <div class="follow-us">
+                    <div class="follow-label">
+                        <i class="fa-solid fa-share-alt"></i>
+                        <span>Titsateni </span>
+                    </div>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form">
+                <h3>Tumizani Uthenga</h3>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" placeholder="Dzina Lanu" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Yimelo yanu" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Mutu Wa Uthenga">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Lembani Uthenga Wanu" required></textarea>
+                    </div>
+                    <button type="submit" class="form-btn">Tumizani</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAP ==================== -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15485.547568988402!2d34.50316415072858!3d-13.995058761890258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18dff5ffee886185%3A0xecb1ade7a2adc741!2sChipoka%2C%20Malawi!5e0!3m2!1sen!2sus!4v1781643297839!5m2!1sen!2sus" 
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">  
+            </iframe>
+            
+        </div>
+        <div class="whatsapp-link">
+            <a href="https://wa.me/265995985007" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> Chezani Nafe Pa WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Ma Linki Achangu</h4>
+                <ul>
+                    <li><a href="index.html">Pofikira</a></li>
+                    <li><a href="about.html">Ndife Ndani</a></li>
+                    <li><a href="#">Zochita Zathu</a></li>
+                    <li><a href="news.html">Nkhani</a></li>
+                    <li><a href="contact.html">Tiyankhuleni</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Zochita Zathu</h4>
+                <ul>
+                    <li><a href="#">Kakulidwe ka Mwana Wang'ono</a></li>
+                    <li><a href="#">Zaumoyo ndi Ukhondo</a></li>
+                    <li><a href="#">Kasamalidwe Ka Chilengedwe</a></li>
+                    <li><a href="#">Utsogoleri Ndikulimbikitsa Midzi</a></li>
+                    <li><a href="#">Kulimbikitsa Achinyamata Ndi Amayi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Cholinga Chathu</h4>
+                <p> Kupeleka mphamvu ku madera otsalira muno m'Malawi kudzera mu chitukuko chokhanzikika.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <a href="#" class="footer-btn">Tengani Mbali<a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> CIDES. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            window.addEventListener('scroll', () => {
+                document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+                document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+            });
+
+            const programsToggle = document.getElementById('programsToggle');
+            const programsDropdown = document.getElementById('programsDropdown');
+            if (programsToggle && programsDropdown) {
+                programsToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isOpen = programsDropdown.classList.contains('show');
+                    closeAllDropdowns();
+                    if (!isOpen) {
+                        programsDropdown.classList.add('show');
+                        programsToggle.classList.add('active');
+                    }
+                });
+            }
+
+            function updateLang(container, langName, langCode) {
+                const label = container.querySelector('.lang-label');
+                if (label) label.textContent = langName;
+                const dropdown = container.querySelector('.topbar-lang-dropdown, .mobile-lang-dropdown');
+                if (dropdown) {
+                    dropdown.querySelectorAll('span').forEach(s => {
+                        s.classList.remove('active-lang');
+                        if (s.dataset.lang === langCode) s.classList.add('active-lang');
+                    });
+                }
+                dropdown?.classList.remove('show');
+                container.classList.remove('active');
+            }
+
+            const topbarLang = document.getElementById('topbarLang');
+            const topbarLangDropdown = document.getElementById('topbarLangDropdown');
+            topbarLang?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                topbarLangDropdown.classList.toggle('show');
+                topbarLang.classList.toggle('active');
+            });
+            topbarLangDropdown?.querySelectorAll('span').forEach(s => {
+                s.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateLang(topbarLang, s.textContent.trim(), s.dataset.lang);
+                });
+            });
+
+            const mobileLangSwitch = document.getElementById('mobileLangSwitch');
+            const mobileLangDropdown = document.getElementById('mobileLangDropdown');
+            mobileLangSwitch?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileLangDropdown.classList.toggle('show');
+                mobileLangSwitch.classList.toggle('active');
+            });
+            mobileLangDropdown?.querySelectorAll('span').forEach(s => {
+                s.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateLang(mobileLangSwitch, s.textContent.trim(), s.dataset.lang);
+                });
+            });
+
+            document.getElementById('mobileProgramsToggle')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('mobileProgramsSubmenu').classList.toggle('show');
+                e.currentTarget.classList.toggle('sub-open');
+            });
+
+            const hamburger = document.getElementById('hamburger');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobilePanel = document.getElementById('mobilePanel');
+            const mobileClose = document.getElementById('mobileClose');
+            function openMobile() {
+                mobileOverlay.classList.add('show');
+                mobilePanel.classList.add('show');
+                hamburger.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMobile() {
+                mobileOverlay.classList.remove('show');
+                mobilePanel.classList.remove('show');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('mobileProgramsSubmenu')?.classList.remove('show');
+                mobileLangDropdown?.classList.remove('show');
+                mobileLangSwitch?.classList.remove('active');
+            }
+            hamburger?.addEventListener('click', () => hamburger.classList.contains('active') ? closeMobile() : openMobile());
+            mobileClose?.addEventListener('click', closeMobile);
+            mobileOverlay?.addEventListener('click', closeMobile);
+
+            function closeAllDropdowns() {
+                programsDropdown?.classList.remove('show');
+                programsToggle?.classList.remove('active');
+                topbarLangDropdown?.classList.remove('show');
+                topbarLang?.classList.remove('active');
+            }
+            document.addEventListener('click', (e) => {
+                if (!programsToggle?.contains(e.target) && !programsDropdown?.contains(e.target)) {
+                    programsDropdown?.classList.remove('show');
+                    programsToggle?.classList.remove('active');
+                }
+                if (!topbarLang?.contains(e.target) && !topbarLangDropdown?.contains(e.target)) {
+                    topbarLangDropdown?.classList.remove('show');
+                    topbarLang?.classList.remove('active');
+                }
+                if (!mobileLangSwitch?.contains(e.target) && !mobileLangDropdown?.contains(e.target)) {
+                    mobileLangDropdown?.classList.remove('show');
+                    mobileLangSwitch?.classList.remove('active');
+                }
+            });
+
+            const heroVideo = document.getElementById('heroVideo');
+            const heroSlideshow = document.getElementById('heroSlideshow');
+            const slides = heroSlideshow.querySelectorAll('img');
+            let slideIndex = 0;
+            let slideshowInterval;
+
+            function startSlideshow() {
+                heroVideo.style.display = 'none';
+                slides[0].classList.add('active');
+                slideshowInterval = setInterval(() => {
+                    slides[slideIndex].classList.remove('active');
+                    slideIndex = (slideIndex + 1) % slides.length;
+                    slides[slideIndex].classList.add('active');
+                }, 4000);
+            }
+            heroVideo?.addEventListener('ended', startSlideshow);
+            heroVideo?.addEventListener('error', () => setTimeout(startSlideshow, 2000));
+            setTimeout(() => { if (heroVideo && heroVideo.paused && heroVideo.currentTime < 0.1) startSlideshow(); }, 6000);
+        })();
+    </script>
+</body>
+</html>

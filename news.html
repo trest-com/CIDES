@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="cides_logo_1.png">
+    <title>CIDES - News & Updates</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-font: 'Poppins', sans-serif;
+            --secondary-font: 'Poppins', sans-serif;
+            --body-font: 'Montserrat', sans-serif;
+            --deep-blue: #006bb1;
+            --green: #2d9e44;
+            --green-hover: #236b43;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --overlay-blue: rgba(5, 25, 60, 0.45);
+            --border-light: #e0e0e0;
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+            --transition: 0.3s ease;
+            --header-height: 80px;
+            --topbar-height: 42px;
+            --total-header-height: 122px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--total-header-height);
+        }
+
+        /* ========== TOP BAR ========== */
+        .topbar {
+            background: #f1f5f9;
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 40px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1001;
+            border-bottom: 1px solid #e2e8f0;
+            font-family: var(--body-font);
+            font-size: 0.85rem;
+        }
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+        .topbar-search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            white-space: nowrap;
+        }
+        .topbar-search-wrapper i { font-size: 0.9rem; color: #666; }
+        .topbar-search-wrapper input {
+            border: none;
+            background: transparent;
+            font-family: var(--body-font);
+            font-size: 0.85rem;
+            color: #333;
+            outline: none;
+            width: 120px;
+            padding: 2px 0;
+        }
+        .topbar-search-wrapper input::placeholder { color: #999; }
+        .topbar-separator { color: #ccc; font-weight: 300; margin: 0 2px; user-select: none; }
+        .topbar-lang {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #444;
+            font-weight: 500;
+            white-space: nowrap;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .topbar-lang:hover { background: #e8ecf1; }
+        .topbar-lang i { font-size: 0.7rem; transition: transform 0.3s ease; color: #666; }
+        .topbar-lang.active i { transform: rotate(180deg); }
+        .topbar-lang-dropdown {
+            position: absolute;
+            top: 100%; right: 0;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            min-width: 130px;
+            display: none;
+            flex-direction: column;
+            z-index: 1010;
+            overflow: hidden;
+        }
+        .topbar-lang-dropdown.show { display: flex; }
+        .topbar-lang-dropdown span {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #333;
+            font-family: var(--body-font);
+            transition: background 0.2s;
+        }
+        .topbar-lang-dropdown span:hover { background: #f1f5f9; color: #000; }
+        .topbar-lang-dropdown span.active-lang {
+            font-weight: 700;
+            color: var(--deep-blue);
+            background: #f8fafc;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: var(--white);
+            height: var(--header-height);
+            position: fixed;
+            top: var(--topbar-height);
+            left: 0; right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+        .header-inner {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo img {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            height: 90px;
+        }
+        .header-logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .header-nav li { position: relative; }
+        .header-nav a {
+            text-decoration: none;
+            color: #333;
+            font-family: var(--secondary-font);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: color var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            cursor: pointer;
+            background: transparent;
+            position: relative;
+        }
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .header-nav a:hover { color: var(--green); background: transparent; }
+        .header-nav a:hover::after { width: 70%; }
+        .header-nav a.dropdown-toggle i { font-size: 0.65rem; transition: transform 0.3s ease; color: #777; }
+        .header-nav a.dropdown-toggle.active i { transform: rotate(180deg); color: var(--deep-blue); }
+        .header-nav .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 0px);
+            left: 0;
+            background: #fff;
+            border: 1px solid #e8ecf1;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 280px;
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            padding: 6px 0;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .header-nav .dropdown-menu.show { display: flex; opacity: 1; pointer-events: auto; }
+        .header-nav .dropdown-menu a {
+            padding: 11px 20px;
+            font-size: 0.85rem;
+            border-radius: 0;
+            font-weight: 500;
+            color: #444;
+            font-family: var(--body-font);
+            white-space: normal;
+        }
+        .header-nav .dropdown-menu a::after { display: none; }
+        .header-nav .dropdown-menu a:hover { background: #f0f4f8; color: var(--deep-blue); }
+        .header-btn {
+            background: #006bb1 !important;
+            color: #fff !important;
+            padding: 11px 22px !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            font-family: var(--secondary-font) !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease !important;
+            white-space: nowrap;
+            margin-left: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .header-btn::after { display: none !important; }
+        .header-btn:hover {
+            background: var(--green) !important;
+            color: #fff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 10px rgba(10, 30, 61, 0.35);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+            padding: 8px;
+            background: transparent;
+            border: none;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: #333;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Mobile Menu */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1050;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-menu-overlay.show { display: block; opacity: 1; }
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            z-index: 1055;
+            transition: right 0.35s;
+            overflow-y: auto;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+        }
+        .mobile-menu-panel.show { right: 0; }
+        .mobile-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 16px 20px;
+            gap: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-search-lang { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+        .mobile-search-field {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 7px 14px;
+            gap: 8px;
+        }
+        .mobile-search-field i { color: #888; font-size: 0.85rem; }
+        .mobile-search-field input {
+            border: none;
+            outline: none;
+            font-size: 0.85rem;
+            width: 100px;
+            font-family: var(--body-font);
+        }
+        .mobile-lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #444;
+            font-weight: 500;
+            padding: 6px 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            position: relative;
+        }
+        .mobile-lang-switch i { font-size: 0.6rem; transition: transform 0.3s; }
+        .mobile-lang-switch.active i { transform: rotate(180deg); }
+        .mobile-lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%; right: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            min-width: 110px;
+            z-index: 10;
+            flex-direction: column;
+        }
+        .mobile-lang-dropdown.show { display: flex; }
+        .mobile-lang-dropdown span { padding: 9px 14px; cursor: pointer; font-size: 0.8rem; }
+        .mobile-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .mobile-nav-list { list-style: none; padding: 10px 0; }
+        .mobile-nav-list li { border-bottom: 1px solid #f3f3f3; }
+        .mobile-nav-list a {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 24px;
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+            font-family: var(--secondary-font);
+        }
+        .mobile-submenu { display: none; background: #f9fafb; }
+        .mobile-submenu.show { display: block; }
+        .mobile-submenu a {
+            padding: 11px 24px 11px 40px;
+            font-size: 0.85rem;
+            color: #555;
+            font-family: var(--body-font);
+        }
+        .mobile-btn-wrap { padding: 16px 5%; }
+        .mobile-btn {
+            display: block;
+            width: 90%;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--green);
+            color: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            text-decoration: none;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: calc(100vh - var(--total-header-height));
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .hero-bg-wrapper {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+        .hero-bg-video, .hero-slideshow img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .hero-slideshow img {
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .hero-slideshow img.active { opacity: 1; }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--overlay-blue);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .hero-content h1 {
+            color: #fff;
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.25;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+        .hero-content .hero-sub {
+            color: rgba(255,255,255,0.95);
+            font-family: var(--body-font);
+            font-size: 1rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+        .btn-primary { background: var(--green); color: #fff; border: 2px solid var(--green); }
+        .btn-primary:hover { background: var(--green-hover); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(46,139,87,0.4); }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-outline:hover { background: #fff; color: var(--deep-blue); transform: translateY(-3px); }
+        .hero-down-arrow {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 40px; height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .hero-down-arrow:hover { background: var(--green); color: #fff; }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 42px; height: 42px;
+            background: var(--deep-blue);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        /* ========== NEWS SECTIONS ========== */
+        .section {
+            padding: 80px 0;
+            background: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--deep-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .section-subtitle {
+            font-family: var(--body-font);
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        /* Featured / Expanded article area */
+        .expanded-news {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+            transition: all 0.3s;
+        }
+        .featured-title {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+        }
+        .featured-meta {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .featured-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .featured-video {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            aspect-ratio: 16/9;
+        }
+        .featured-excerpt {
+            font-family: var(--body-font);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .full-content {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .full-content.show { display: block; }
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--deep-blue);
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        .read-more-btn i { font-size: 0.8rem; transition: transform 0.3s; }
+        .read-more-btn:hover { color: var(--green); }
+        .read-more-btn.active i { transform: rotate(180deg); }
+
+        /* News cards grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .news-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .news-card-body { padding: 20px; }
+        .news-date { font-size: 0.8rem; color: #888; margin-bottom: 8px; }
+        .news-card-title {
+            font-family: var(--secondary-font);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+        }
+        .news-card-excerpt {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .card-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--deep-blue);
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .card-read-more i { font-size: 0.75rem; }
+        .card-read-more:hover { color: var(--green); }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .page-item {
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--secondary-font);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+        }
+        .page-item.active {
+            background: var(--deep-blue);
+            color: #fff;
+            border-color: var(--deep-blue);
+        }
+        .page-item:hover:not(.active) {
+            border-color: var(--deep-blue);
+            color: var(--deep-blue);
+        }
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 12px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-family: var(--secondary-font);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #333;
+            transition: 0.3s;
+        }
+        .page-nav:hover {
+            border-color: var(--deep-blue);
+            color: var(--deep-blue);
+        }
+        .page-nav.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Press releases */
+        .press-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .press-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            background: #fff;
+            transition: box-shadow 0.3s;
+        }
+        .press-card:hover { box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .press-date { font-size: 0.8rem; color: #888; margin-bottom: 8px; }
+        .press-title {
+            font-family: var(--secondary-font);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #072B61;
+            color: #d0d8e4;
+            padding: 60px 0 30px;
+            font-family: var(--body-font);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+        }
+        .footer-col h4 {
+            font-family: var(--secondary-font);
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a {
+            color: #bcc7d6;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-col ul li a:hover { color: #fff; }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: #d0d8e4;
+            margin-right: 10px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer-social a:hover { background: #fff; color: var(--deep-blue); }
+        .footer-btn {
+            display: inline-block;
+            background: var(--green);
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: var(--secondary-font);
+            text-decoration: none;
+            margin-top: 8px;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.82rem;
+            color: #99a7b8;
+        }
+
+        @media (max-width: 900px) {
+            .header-nav, .header .header-btn { display: none; }
+            .hamburger { display: flex; }
+            .news-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            :root {
+                --header-height: 70px;
+                --topbar-height: 38px;
+                --total-header-height: 108px;
+            }
+            .header-logo img { height: 70px; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .btn { padding: 12px 22px; font-size: 0.8rem; }
+            .news-grid { grid-template-columns: 1fr; }
+            .expanded-news { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search..." aria-label="Search">
+            </div>
+            <span class="topbar-separator">|</span>
+            <div class="topbar-lang" id="topbarLang">
+                <span class="lang-label">English</span>
+                <i class="fa-solid fa-chevron-down"></i>
+                <div class="topbar-lang-dropdown" id="topbarLangDropdown">
+                    <span class="active-lang" data-lang="en"><a href="index.html">English</a></span>
+                    <span data-lang="ny"><a href="chichewa.html">Chichewa</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <a href="index.html" title="CIDES Home">
+                    <img src="cides_logo.png" alt="cides_logo">
+                </a>
+            </div>
+            <nav>
+                <ul class="header-nav" id="headerNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" id="programsToggle">
+                            Programs <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu" id="programsDropdown">
+                            <a href="#">Early Childhood Development</a>
+                            <a href="#">Healthcare and Sanitation</a>
+                            <a href="#">Climate Resilience</a>
+                            <a href="#">Governance & Community Empowerment</a>
+                            <a href="#">Youth and Women Empowerment</a>
+                        </div>
+                    </li>
+                    <li><a href="news.html" class="active-link">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="header-btn">Get Involved</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu-panel" id="mobilePanel">
+        <div class="mobile-menu-top">
+            <div class="mobile-search-lang">
+                <div class="mobile-search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="mobile-lang-switch" id="mobileLangSwitch">
+                    <span class="lang-label">English</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <div class="mobile-lang-dropdown" id="mobileLangDropdown">
+                        <span class="active-lang" data-lang="en"><a href="index.html">English</a></span>
+                        <span data-lang="ny"><a href="chichewa.html">Chichewa</a></span>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li>
+                <a href="#" id="mobileProgramsToggle">Programs <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="mobile-submenu" id="mobileProgramsSubmenu">
+                    <a href="#">Early Childhood Development</a>
+                    <a href="#">Healthcare and Sanitation</a>
+                    <a href="#">Climate Resilience</a>
+                    <a href="#">Governance & Community Empowerment</a>
+                    <a href="#">Youth and Women Empowerment</a>
+                </div>
+            </li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-btn-wrap">
+            <a href="#" class="mobile-btn">Get Involved</a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-wrapper" id="heroBgWrapper">
+            <video class="hero-bg-video" id="heroVideo" autoplay muted playsinline preload="auto"
+                src="https://assets.mixkit.co/videos/preview/mixkit-people-working-in-a-community-garden-43308-large.mp4">
+            </video>
+            <div class="hero-slideshow" id="heroSlideshow">
+                <img src="./hero/1.jpg" alt="Degraded land">
+                <img src="./hero/2.jpg" alt="Vulnerable children">
+                <img src="./hero/3.jpg" alt="Youth and women empowerment">
+                <img src="./hero/4.jpg" alt="Healthcare">
+                <img src="./hero/5.jpg" alt="Children learning">
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1>News and Updates</h1>
+            <p class="hero-sub">Stay updated with our latest stories, events, and insights</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Our Programs</a>
+                <a href="#" class="btn btn-outline">Get Involved</a>
+            </div>
+        </div>
+        <a href="#latest-news" class="hero-down-arrow"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Back to top -->
+    <a href="#hero" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- ==================== LATEST NEWS SECTION ==================== -->
+    <section class="section" id="latest-news">
+        <div class="container">
+            <h2 class="section-title">Latest News and Updates</h2>
+            
+            <!-- Expanded/featured article container (dynamically updated) -->
+            <div class="expanded-news" id="expandedNews"></div>
+
+            <!-- News cards grid (6 per page) -->
+            <div class="news-grid" id="newsGrid"></div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- ==================== PRESS RELEASES ==================== -->
+    <section class="section" style="background:#f9fafb;">
+        <div class="container">
+            <h2 class="section-title">Press Releases</h2>
+            <div class="press-grid">
+                <div class="press-card">
+                    <div class="press-date">22 June 2026</div>
+                    <div class="press-title">CIDES Launches New Climate Resilience Initiative in Salima</div>
+                </div>
+                <div class="press-card">
+                    <div class="press-date">15 June 2026</div>
+                    <div class="press-title">Partnership with Ministry of Health to Expand Maternal Care</div>
+                </div>
+                <div class="press-card">
+                    <div class="press-date">08 June 2026</div>
+                    <div class="press-title">Youth Skills Training Programme Receives International Recognition</div>
+                </div>
+                <div class="press-card">
+                    <div class="press-date">01 June 2026</div>
+                    <div class="press-title">CIDES Annual Report Shows 35% Increase in Community Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Programs</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#">Early Childhood Development</a></li>
+                    <li><a href="#">Healthcare & Sanitation</a></li>
+                    <li><a href="#">Climate Resilience</a></li>
+                    <li><a href="#">Governance & Empowerment</a></li>
+                    <li><a href="#">Youth & Women Empowerment</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mission</h4>
+                <p>To empower marginalized communities in Malawi through sustainable development solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <a href="#" class="footer-btn">Get Involved</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> CIDES. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- common header / menu scripts (same as homepage) ----------
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            window.addEventListener('scroll', () => {
+                document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+                document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+            });
+
+            const programsToggle = document.getElementById('programsToggle');
+            const programsDropdown = document.getElementById('programsDropdown');
+            if (programsToggle && programsDropdown) {
+                programsToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isOpen = programsDropdown.classList.contains('show');
+                    closeAllDropdowns();
+                    if (!isOpen) {
+                        programsDropdown.classList.add('show');
+                        programsToggle.classList.add('active');
+                    }
+                });
+            }
+
+            function updateLang(container, langName, langCode) {
+                const label = container.querySelector('.lang-label');
+                if (label) label.textContent = langName;
+                const dropdown = container.querySelector('.topbar-lang-dropdown, .mobile-lang-dropdown');
+                if (dropdown) {
+                    dropdown.querySelectorAll('span').forEach(s => {
+                        s.classList.remove('active-lang');
+                        if (s.dataset.lang === langCode) s.classList.add('active-lang');
+                    });
+                }
+                dropdown?.classList.remove('show');
+                container.classList.remove('active');
+            }
+
+            const topbarLang = document.getElementById('topbarLang');
+            const topbarLangDropdown = document.getElementById('topbarLangDropdown');
+            topbarLang?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                topbarLangDropdown.classList.toggle('show');
+                topbarLang.classList.toggle('active');
+            });
+            topbarLangDropdown?.querySelectorAll('span').forEach(s => {
+                s.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateLang(topbarLang, s.textContent.trim(), s.dataset.lang);
+                });
+            });
+
+            const mobileLangSwitch = document.getElementById('mobileLangSwitch');
+            const mobileLangDropdown = document.getElementById('mobileLangDropdown');
+            mobileLangSwitch?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileLangDropdown.classList.toggle('show');
+                mobileLangSwitch.classList.toggle('active');
+            });
+            mobileLangDropdown?.querySelectorAll('span').forEach(s => {
+                s.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateLang(mobileLangSwitch, s.textContent.trim(), s.dataset.lang);
+                });
+            });
+
+            document.getElementById('mobileProgramsToggle')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('mobileProgramsSubmenu').classList.toggle('show');
+                e.currentTarget.classList.toggle('sub-open');
+            });
+
+            const hamburger = document.getElementById('hamburger');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobilePanel = document.getElementById('mobilePanel');
+            const mobileClose = document.getElementById('mobileClose');
+            function openMobile() {
+                mobileOverlay.classList.add('show');
+                mobilePanel.classList.add('show');
+                hamburger.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMobile() {
+                mobileOverlay.classList.remove('show');
+                mobilePanel.classList.remove('show');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('mobileProgramsSubmenu')?.classList.remove('show');
+                mobileLangDropdown?.classList.remove('show');
+                mobileLangSwitch?.classList.remove('active');
+            }
+            hamburger?.addEventListener('click', () => hamburger.classList.contains('active') ? closeMobile() : openMobile());
+            mobileClose?.addEventListener('click', closeMobile);
+            mobileOverlay?.addEventListener('click', closeMobile);
+
+            function closeAllDropdowns() {
+                programsDropdown?.classList.remove('show');
+                programsToggle?.classList.remove('active');
+                topbarLangDropdown?.classList.remove('show');
+                topbarLang?.classList.remove('active');
+            }
+            document.addEventListener('click', (e) => {
+                if (!programsToggle?.contains(e.target) && !programsDropdown?.contains(e.target)) {
+                    programsDropdown?.classList.remove('show');
+                    programsToggle?.classList.remove('active');
+                }
+                if (!topbarLang?.contains(e.target) && !topbarLangDropdown?.contains(e.target)) {
+                    topbarLangDropdown?.classList.remove('show');
+                    topbarLang?.classList.remove('active');
+                }
+                if (!mobileLangSwitch?.contains(e.target) && !mobileLangDropdown?.contains(e.target)) {
+                    mobileLangDropdown?.classList.remove('show');
+                    mobileLangSwitch?.classList.remove('active');
+                }
+            });
+
+            // Hero video/slideshow
+            const heroVideo = document.getElementById('heroVideo');
+            const heroSlideshow = document.getElementById('heroSlideshow');
+            const slides = heroSlideshow.querySelectorAll('img');
+            let slideIndex = 0;
+            let slideshowInterval;
+            function startSlideshow() {
+                heroVideo.style.display = 'none';
+                slides[0].classList.add('active');
+                slideshowInterval = setInterval(() => {
+                    slides[slideIndex].classList.remove('active');
+                    slideIndex = (slideIndex + 1) % slides.length;
+                    slides[slideIndex].classList.add('active');
+                }, 4000);
+            }
+            heroVideo?.addEventListener('ended', startSlideshow);
+            heroVideo?.addEventListener('error', () => setTimeout(startSlideshow, 2000));
+            setTimeout(() => { if (heroVideo && heroVideo.paused && heroVideo.currentTime < 0.1) startSlideshow(); }, 6000);
+
+            // ---------- news data ----------
+            const newsArticles = [
+                {
+                    id: 1,
+                    title: "Tree Planting Drive Reaches 500 Households",
+                    date: "12 June 2026",
+                    image: "./news/3.jpg",
+                    video: "",
+                    excerpt: "Communities in Ntcheu came together to plant over 2,000 seedlings in a single weekend, marking a significant step towards reforestation.",
+                    fullContent: `<p>Over 500 households participated in the tree planting exercise organised by CIDES in partnership with the Department of Forestry. The initiative targeted degraded areas along the lakeshore, where soil erosion has been a persistent problem.</p>
+                    <h4 style="margin-top:20px;">Community Mobilisation</h4>
+                    <p>Traditional leaders played a crucial role in mobilising their communities. "This is our land, and we must protect it for future generations," said Chief Mponda, who led the planting in his area.</p>
+                    <img src="./news/3.jpg" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0;" alt="Tree planting">
+                    <p>The seedlings provided included indigenous species such as msangu and mtangatanga, which are well adapted to the local climate.</p>
+                    <p style="font-style:italic; margin-top:20px;">— Reported by Patricia Banda, CIDES Communications</p>`,
+                    writer: "Patricia Banda"
+                },
+                {
+                    id: 2,
+                    title: "Youth Empowerment Graduation Ceremony",
+                    date: "05 June 2026",
+                    image: "./news/2.jpg",
+                    video: "",
+                    excerpt: "120 young women completed vocational training in tailoring and entrepreneurship, ready to start their own businesses.",
+                    fullContent: `<p>The graduation ceremony held at Chipoka Community Hall was a colourful event attended by government officials, parents, and community members. The 120 graduates received certificates in tailoring and entrepreneurship after a six‑month intensive course.</p>
+                    <h4 style="margin-top:20px;">Voices of the Graduates</h4>
+                    <p>"I never imagined I would have this opportunity. Now I can support my family," said Mary Jere, one of the top graduates.</p>
+                    <img src="./news/2.jpg" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0;" alt="Graduation">
+                    <p>The programme is part of CIDES' Youth & Women Empowerment priority area, which also includes mentorship and micro‑loan linkages.</p>
+                    <p style="font-style:italic; margin-top:20px;">— Written by John Chirwa, CIDES Field Officer</p>`,
+                    writer: "John Chirwa"
+                },
+                {
+                    id: 3,
+                    title: "Healthcare Outreach Serves 800 Patients",
+                    date: "28 May 2026",
+                    image: "./news/4.jpg",
+                    video: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    excerpt: "Free medical camps provided essential services in hard‑to‑reach lakeshore villages.",
+                    fullContent: `<p>CIDES, in collaboration with Salima District Hospital, conducted a three‑day medical outreach in the villages of Chipoka and surrounding areas. Services included general consultations, maternal check‑ups, and health education.</p>
+                    <div style="margin:20px 0;">
+                        <video controls style="width:100%; border-radius:12px;">
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <p>Over 800 patients were attended to, and critical cases were referred to the district hospital. The team also distributed mosquito nets to pregnant women and children under five.</p>
+                    <p style="font-style:italic; margin-top:20px;">— Dr. Grace Phiri, Medical Outreach Coordinator</p>`,
+                    writer: "Dr. Grace Phiri"
+                },
+                {
+                    id: 4,
+                    title: "Climate Resilience Training for Farmers",
+                    date: "20 May 2026",
+                    image: "./area/4.jpg",
+                    video: "",
+                    excerpt: "Farmers in Ntcheu learned sustainable farming techniques to adapt to changing weather patterns.",
+                    fullContent: `<p>With support from CIDES, 200 smallholder farmers participated in a training on conservation agriculture, water harvesting, and drought‑resistant crops.</p>
+                    <h4 style="margin-top:20px;">Hands‑on Demonstrations</h4>
+                    <p>Participants practiced mulching and contour ridging in demonstration plots. "This knowledge will help me feed my family even when the rains are poor," said farmer Elube Sande.</p>
+                    <img src="./area/4.jpg" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0;" alt="Climate training">
+                    <p style="font-style:italic; margin-top:20px;">— CIDES Climate Resilience Team</p>`,
+                    writer: "CIDES Climate Team"
+                },
+                {
+                    id: 5,
+                    title: "New Partnership with Local Government",
+                    date: "15 May 2026",
+                    image: "./area/5.jpg",
+                    video: "",
+                    excerpt: "CIDES signs MoU with Salima District Council to strengthen community governance structures.",
+                    fullContent: `<p>The Memorandum of Understanding outlines areas of collaboration including leadership training, participatory budgeting, and accountability initiatives.</p>
+                    <p>"This partnership will bring government closer to the people," said District Commissioner Mr. Banda.</p>
+                    <img src="./area/5.jpg" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0;" alt="MoU signing">
+                    <p style="font-style:italic; margin-top:20px;">— CIDES Governance Unit</p>`,
+                    writer: "CIDES Governance"
+                },
+                {
+                    id: 6,
+                    title: "Early Childhood Development Centres Renovated",
+                    date: "02 May 2026",
+                    image: "./area/1.jpg",
+                    video: "",
+                    excerpt: "Three community childcare centres in Mchinji receive new learning materials and infrastructure upgrades.",
+                    fullContent: `<p>CIDES handed over renovated ECD centres to the communities, complete with age‑appropriate furniture, books, and outdoor play equipment.</p>
+                    <h4 style="margin-top:20px;">Impact on Children</h4>
+                    <p>Over 300 children now have access to safe and stimulating early learning environments. Caregivers were also trained on child development and nutrition.</p>
+                    <img src="./area/1.jpg" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0;" alt="ECD centre">
+                    <p style="font-style:italic; margin-top:20px;">— Written by Tamara Banda, ECD Specialist</p>`,
+                    writer: "Tamara Banda"
+                },
+                // Additional articles to reach at least 12 for pagination
+                {
+                    id: 7,
+                    title: "Water, Sanitation and Hygiene (WASH) Campaign Launched",
+                    date: "18 April 2026",
+                    image: "./hero/1.jpg",
+                    excerpt: "CIDES initiates a WASH programme targeting 10 villages along the lakeshore.",
+                    fullContent: "<p>...</p>",
+                    writer: "CIDES WASH Team"
+                },
+                {
+                    id: 8,
+                    title: "Women's Cooperative Receives Micro‑loan",
+                    date: "10 April 2026",
+                    image: "./hero/2.jpg",
+                    excerpt: "A group of 30 women in Nkhotakota start a fish trading business with CIDES support.",
+                    fullContent: "<p>...</p>",
+                    writer: "CIDES Women Empowerment"
+                },
+                {
+                    id: 9,
+                    title: "CIDES Attends International Development Forum",
+                    date: "22 March 2026",
+                    image: "./hero/3.jpg",
+                    excerpt: "Sharing best practices in community‑led development at the Africa Development Summit.",
+                    fullContent: "<p>...</p>",
+                    writer: "CIDES Communications"
+                },
+                {
+                    id: 10,
+                    title: "Tree Planting Phase Two Expands to Machinga",
+                    date: "14 March 2026",
+                    image: "./hero/4.jpg",
+                    excerpt: "Following the success in Ntcheu, the reforestation project moves to a new district.",
+                    fullContent: "<p>...</p>",
+                    writer: "Patricia Banda"
+                },
+                {
+                    id: 11,
+                    title: "Vocational Training for Youth in Dedza",
+                    date: "28 February 2026",
+                    image: "./hero/5.jpg",
+                    excerpt: "CIDES launches carpentry and welding courses for 50 young people.",
+                    fullContent: "<p>...</p>",
+                    writer: "John Chirwa"
+                },
+                {
+                    id: 12,
+                    title: "Health Awareness Campaign on Cholera Prevention",
+                    date: "15 February 2026",
+                    image: "./news/3.jpg",
+                    excerpt: "Door‑to‑door sensitisation reaches 2,000 households in Salima.",
+                    fullContent: "<p>...</p>",
+                    writer: "Dr. Grace Phiri"
+                }
+            ];
+
+            const itemsPerPage = 6;
+            let currentPage = 1;
+            const totalPages = Math.ceil(newsArticles.length / itemsPerPage);
+
+            const expandedNewsDiv = document.getElementById('expandedNews');
+            const newsGrid = document.getElementById('newsGrid');
+            const paginationDiv = document.getElementById('pagination');
+
+            // Render the full article in the expanded area
+            function displayExpandedArticle(article) {
+                let videoHTML = '';
+                if (article.video && article.video.trim() !== '') {
+                    videoHTML = `<video class="featured-video" controls>
+                        <source src="${article.video}" type="video/mp4">
+                    </video>`;
+                }
+                const html = `
+                    <h2 class="featured-title">${article.title}</h2>
+                    <div class="featured-meta">${article.date} | by ${article.writer || 'CIDES'}</div>
+                    <img src="${article.image}" alt="${article.title}" class="featured-image">
+                    ${videoHTML}
+                    <div class="featured-excerpt">${article.excerpt}</div>
+                    <div class="full-content" id="fullContent" style="display:none;">
+                        ${article.fullContent}
+                    </div>
+                    <button class="read-more-btn" id="toggleFullStory">
+                        Read more <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                `;
+                expandedNewsDiv.innerHTML = html;
+
+                // Attach toggle event to the new button
+                const fullContent = document.getElementById('fullContent');
+                const toggleBtn = document.getElementById('toggleFullStory');
+                if (toggleBtn && fullContent) {
+                    toggleBtn.addEventListener('click', () => {
+                        const isOpen = fullContent.style.display === 'block';
+                        if (isOpen) {
+                            fullContent.style.display = 'none';
+                            toggleBtn.classList.remove('active');
+                            toggleBtn.innerHTML = 'Read more <i class="fa-solid fa-chevron-down"></i>';
+                        } else {
+                            fullContent.style.display = 'block';
+                            toggleBtn.classList.add('active');
+                            toggleBtn.innerHTML = 'Read less <i class="fa-solid fa-chevron-up"></i>';
+                        }
+                    });
+                }
+            }
+
+            // Initial load: display the first article as featured
+            displayExpandedArticle(newsArticles[0]);
+
+            // Render news cards for current page
+            function renderCards(page) {
+                const start = (page - 1) * itemsPerPage;
+                const end = start + itemsPerPage;
+                const pageArticles = newsArticles.slice(start, end);
+
+                newsGrid.innerHTML = '';
+                pageArticles.forEach(article => {
+                    const card = document.createElement('div');
+                    card.className = 'news-card';
+                    card.innerHTML = `
+                        <img src="${article.image}" alt="${article.title}">
+                        <div class="news-card-body">
+                            <div class="news-date">${article.date}</div>
+                            <div class="news-card-title">${article.title}</div>
+                            <p class="news-card-excerpt">${article.excerpt}</p>
+                            <a href="#" class="card-read-more" data-id="${article.id}">
+                                Read more <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    `;
+                    newsGrid.appendChild(card);
+                });
+
+                // Attach click events to "Read more" links
+                document.querySelectorAll('.card-read-more').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        const selectedArticle = newsArticles.find(a => a.id === id);
+                        if (selectedArticle) {
+                            displayExpandedArticle(selectedArticle);
+                            // Scroll to the expanded news area
+                            document.getElementById('expandedNews').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            }
+
+            // Render pagination controls
+            function renderPagination() {
+                paginationDiv.innerHTML = '';
+                // Previous button
+                const prevBtn = document.createElement('button');
+                prevBtn.className = `page-nav ${currentPage === 1 ? 'disabled' : ''}`;
+                prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i> Previous';
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderCards(currentPage);
+                        renderPagination();
+                    }
+                });
+                paginationDiv.appendChild(prevBtn);
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageNum = document.createElement('div');
+                    pageNum.className = `page-item ${i === currentPage ? 'active' : ''}`;
+                    pageNum.textContent = i;
+                    pageNum.addEventListener('click', () => {
+                        if (i !== currentPage) {
+                            currentPage = i;
+                            renderCards(currentPage);
+                            renderPagination();
+                            // Scroll to top of card grid
+                            document.getElementById('newsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                    paginationDiv.appendChild(pageNum);
+                }
+
+                // Next button
+                const nextBtn = document.createElement('button');
+                nextBtn.className = `page-nav ${currentPage === totalPages ? 'disabled' : ''}`;
+                nextBtn.innerHTML = 'Next <i class="fa-solid fa-chevron-right"></i>';
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderCards(currentPage);
+                        renderPagination();
+                    }
+                });
+                paginationDiv.appendChild(nextBtn);
+            }
+
+            // Initial render
+            renderCards(currentPage);
+            renderPagination();
+
+        })();
+    </script>
+</body>
+</html>
